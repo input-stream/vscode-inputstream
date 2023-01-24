@@ -34,6 +34,26 @@
 			"preLaunchTask": "${defaultBuildTask}"
 		},
 		{
+			"name": "Extension Jests",
+			//"outputCapture": "std",
+			"type": "extensionHost",
+			"request": "launch",
+			"runtimeExecutable": "${execPath}",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}",
+				"--extensionTestsPath=${workspaceFolder}/out/test/jest-test-runner"
+			],
+			"sourceMaps": true,
+			"smartStep": true,
+			"skipFiles": [
+				"<node_internals>/**/*.js"
+			],
+			"preLaunchTask": "build",
+			"outFiles": [
+				"${workspaceFolder}/out/**/*.js"
+			]
+		},
+		{
 			"name": "debug-starlark",
 			"type": "node",
 			"request": "launch",

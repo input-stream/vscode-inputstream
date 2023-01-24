@@ -42,22 +42,39 @@ export enum CommandName {
     OpenSetting = 'input.stream.openExtensionSetting',
 }
 
-export const ThemeIconCircleOutline = new vscode.ThemeIcon('circle-outline');
-export const ThemeIconCloudDownload = new vscode.ThemeIcon('cloud-download');
-export const ThemeIconDebugContinue = new vscode.ThemeIcon('debug-continue');
-export const ThemeIconDebugStackframe = new vscode.ThemeIcon('debug-stackframe');
-export const ThemeIconDebugStackframeActive = new vscode.ThemeIcon('debug-stackframe-active');
-export const ThemeIconDebugStackframeFocused = new vscode.ThemeIcon('debug-stackframe-focused');
-export const ThemeIconDebugStart = new vscode.ThemeIcon('debug-start');
-export const ThemeIconFile = new vscode.ThemeIcon('file');
-export const ThemeIconQuestion = new vscode.ThemeIcon('question');
-export const ThemeIconReport = new vscode.ThemeIcon('report');
-export const ThemeIconRss = new vscode.ThemeIcon('rss');
-export const ThemeIconTestingPassed = new vscode.ThemeIcon('testing-passed-icon');
-export const ThemeIconServer = new vscode.ThemeIcon('server');
-export const ThemeIconSymbolEvent = new vscode.ThemeIcon('symbol-event');
-export const ThemeIconSymbolInterface = new vscode.ThemeIcon('symbol-interface');
-export const ThemeIconVerified = new vscode.ThemeIcon('verified');
+export const ThemeIconCircleOutline = vscode.ThemeIcon.File;
+export const ThemeIconCloudDownload = vscode.ThemeIcon.File;
+export const ThemeIconDebugContinue = vscode.ThemeIcon.File;
+export const ThemeIconDebugStackframe = vscode.ThemeIcon.File;
+export const ThemeIconDebugStackframeActive = vscode.ThemeIcon.File;
+export const ThemeIconDebugStackframeFocused = vscode.ThemeIcon.File;
+export const ThemeIconDebugStart = vscode.ThemeIcon.File;
+export const ThemeIconFile = vscode.ThemeIcon.File;
+export const ThemeIconQuestion = vscode.ThemeIcon.File;
+export const ThemeIconReport = vscode.ThemeIcon.File;
+export const ThemeIconRss = vscode.ThemeIcon.File;
+export const ThemeIconTestingPassed = vscode.ThemeIcon.File;
+export const ThemeIconServer = vscode.ThemeIcon.File;
+export const ThemeIconSymbolEvent = vscode.ThemeIcon.File;
+export const ThemeIconSymbolInterface = vscode.ThemeIcon.File;
+export const ThemeIconVerified = vscode.ThemeIcon.File;
+
+// export const ThemeIconCircleOutline = new vscode.ThemeIcon('circle-outline');
+// export const ThemeIconCloudDownload = new vscode.ThemeIcon('cloud-download');
+// export const ThemeIconDebugContinue = new vscode.ThemeIcon('debug-continue');
+// export const ThemeIconDebugStackframe = new vscode.ThemeIcon('debug-stackframe');
+// export const ThemeIconDebugStackframeActive = new vscode.ThemeIcon('debug-stackframe-active');
+// export const ThemeIconDebugStackframeFocused = new vscode.ThemeIcon('debug-stackframe-focused');
+// export const ThemeIconDebugStart = new vscode.ThemeIcon('debug-start');
+// export const ThemeIconFile = new vscode.ThemeIcon('file');
+// export const ThemeIconQuestion = new vscode.ThemeIcon('question');
+// export const ThemeIconReport = new vscode.ThemeIcon('report');
+// export const ThemeIconRss = new vscode.ThemeIcon('rss');
+// export const ThemeIconTestingPassed = new vscode.ThemeIcon('testing-passed-icon');
+// export const ThemeIconServer = new vscode.ThemeIcon('server');
+// export const ThemeIconSymbolEvent = new vscode.ThemeIcon('symbol-event');
+// export const ThemeIconSymbolInterface = new vscode.ThemeIcon('symbol-interface');
+// export const ThemeIconVerified = new vscode.ThemeIcon('verified');
 
 /**
  * Values used in the setContext function.

@@ -15,6 +15,27 @@
 				"kind": "build",
 				"isDefault": true
 			}
+		},
+		{
+			"type": "shell",
+			"label": "build",
+			"command": "tsc",
+			"options": {
+				"shell": {
+					// "executable": "C:\\Windows\\System32\\bash.exe",
+					"args": [
+						"--login",
+						"-c"
+					]
+				}
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": [
+				"$tsc"
+			]
 		}
 	]
 }
