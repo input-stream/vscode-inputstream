@@ -65,6 +65,7 @@ export class MockWorkspace implements Workspace {
   onDidOpenNotebookDocument = jest.fn();
   onDidOpenTextDocument = jest.fn();
   onDidRenameFiles = jest.fn();
+  onWillSaveNotebookDocument = jest.fn();
   onDidSaveNotebookDocument = jest.fn();
   onWillCreateFiles = jest.fn();
   onWillDeleteFiles = jest.fn();
@@ -75,6 +76,8 @@ export class MockWorkspace implements Workspace {
   registerTaskProvider = jest.fn();
   registerTextDocumentContentProvider = jest.fn();
   saveAll = jest.fn();
+  save = jest.fn();
+  saveAs = jest.fn();
   updateWorkspaceFolders = jest.fn();
 }
 
@@ -96,8 +99,8 @@ function openTextDocument(
     typeof param === "string"
       ? Uri.file(param)
       : isUri(param)
-      ? param
-      : undefined;
+        ? param
+        : undefined;
   const options =
     typeof param !== "string" && !isUri(param) ? param : undefined;
   if (uri) {
