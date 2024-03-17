@@ -1,5 +1,9 @@
 # Change Log
 
+## 0.12.0 (PENDING)
+
+- Update npm dependencies
+
 ## 0.11.5 (Apr 9, 2023)
 
 - Bugfix for "Edit in VSCode" manu option

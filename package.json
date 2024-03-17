@@ -2,7 +2,7 @@
     "name": "vscode-inputstream",
     "displayName": "vscode-inputstream",
     "description": "Streamlined developer publishing",
-    "version": "0.11.5",
+    "version": "0.12.0",
     "publisher": "stackbuild",
     "license": "Apache-2.0",
     "icon": "stackb-full.png",
@@ -291,7 +291,7 @@
             "activitybar": [
                 {
                     "id": "inputstream-explorer",
-                    "title": "Stream 0.11.5",
+                    "title": "Stream 0.12.0",
                     "icon": "media/astronaut.svg"
                 }
             ]
@@ -332,16 +332,16 @@
         "genproto": "node ./node_modules/@grpc/proto-loader/build/bin/proto-loader-gen-types.js --defaults --oneofs --verbose --includeComments -O ./src/proto --grpcLib @grpc/grpc-js proto/*.proto"
     },
     "dependencies": {
-        "@grpc/grpc-js": "1.8.1",
-        "@grpc/proto-loader": "0.7.4",
-        "fs-extra": "9.0.1",
-        "google-auth-library": "6.1.0",
-        "image-size": "1.0.2",
-        "luxon": "1.24.1",
-        "protobufjs": "6.10.1",
-        "vscode-common": "1.50.0",
-        "vscode-extension-telemetry": "^0.1.6",
-        "vscode-uri": "3.0.7"
+        "@grpc/grpc-js": "^1.10.3",
+        "@grpc/proto-loader": "^0.7.10",
+        "fs-extra": "^11.2.0",
+        "google-auth-library": "^9.7.0",
+        "image-size": "^1.1.1",
+        "luxon": "^3.4.4",
+        "protobufjs": "^7.2.6",
+        "vscode-common": "^1.50.0",
+        "vscode-extension-telemetry": "^0.4.5",
+        "vscode-uri": "^3.0.8"
     },
     "devDependencies": {
         "@jest/globals": "^29.3.1",
