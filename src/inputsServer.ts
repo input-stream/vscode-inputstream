@@ -29,7 +29,6 @@ export class InputsServer {
                     reject(err);
                     return;
                 }
-                this.server.start();
 
                 this._client = new this.proto.build.stack.inputstream.v1beta1.Inputs(
                     `${this.host}:${port}`,

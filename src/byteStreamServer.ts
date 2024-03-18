@@ -35,7 +35,6 @@ export class BytestreamServer {
                     reject(err);
                     return;
                 }
-                this.server.start();
 
                 this._client = new this.proto.google.bytestream.ByteStream(
                     `${this.host}:${port}`,

@@ -32,7 +32,6 @@ export class AuthServer {
                     reject(err);
                     return;
                 }
-                this.server.start();
 
                 this._client = new this.proto.build.stack.auth.v1beta1.AuthService(
                     `${this.host}:${port}`,
