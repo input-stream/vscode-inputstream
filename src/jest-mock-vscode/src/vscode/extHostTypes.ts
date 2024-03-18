@@ -170,7 +170,7 @@ export class Position implements vscode.Position {
       | number
       | undefined
       | { lineDelta?: number; characterDelta?: number },
-    characterDelta = 0
+    characterDelta = 0,
   ): Position {
     if (lineDeltaOrChange === null || characterDelta === null) {
       throw illegalArgument();
@@ -202,7 +202,7 @@ export class Position implements vscode.Position {
   with(line?: number, character?: number): Position;
   with(
     lineOrChange: number | undefined | { line?: number; character?: number },
-    character: number = this.character
+    character: number = this.character,
   ): Position {
     if (lineOrChange === null || character === null) {
       throw illegalArgument();
@@ -263,13 +263,13 @@ export class Range implements vscode.Range {
     startLine: number,
     startColumn: number,
     endLine: number,
-    endColumn: number
+    endColumn: number,
   );
   constructor(
     startLineOrStart: number | vscode.Position,
     startColumnOrEnd: number | vscode.Position,
     endLine?: number,
-    endColumn?: number
+    endColumn?: number,
   ) {
     let start: Position | undefined;
     let end: Position | undefined;
@@ -360,7 +360,7 @@ export class Range implements vscode.Range {
   with(start?: Position, end?: Position): Range;
   with(
     startOrChange: Position | undefined | { start?: Position; end?: Position },
-    end: Position = this.end
+    end: Position = this.end,
   ): Range {
     if (startOrChange === null || end === null) {
       throw illegalArgument();
@@ -420,13 +420,13 @@ export class Selection extends Range implements vscode.Selection {
     anchorLine: number,
     anchorColumn: number,
     activeLine: number,
-    activeColumn: number
+    activeColumn: number,
   );
   constructor(
     anchorLineOrAnchor: number | vscode.Position,
     anchorColumnOrActive: number | vscode.Position,
     activeLine?: number,
-    activeColumn?: number
+    activeColumn?: number,
   ) {
     let anchor: Position | undefined;
     let active: Position | undefined;
@@ -500,7 +500,7 @@ export class TextEdit {
   static setEndOfLine(eol: vscode.EndOfLine): TextEdit {
     const ret = new TextEdit(
       new Range(new Position(0, 0), new Position(0, 0)),
-      ""
+      "",
     );
     ret.newEol = eol;
     return ret;
@@ -615,7 +615,7 @@ export class SnippetString {
 
   appendPlaceholder(
     value: string | ((snippet: SnippetString) => ANY),
-    number: number = this._tabstop++
+    number: number = this._tabstop++,
   ): SnippetString {
     if (typeof value === "function") {
       const nested = new SnippetString();
@@ -638,7 +638,7 @@ export class SnippetString {
 
   appendChoice(
     values: string[],
-    number: number = this._tabstop++
+    number: number = this._tabstop++,
   ): SnippetString {
     const value = SnippetString._escape(values.toString());
 
@@ -653,7 +653,7 @@ export class SnippetString {
 
   appendVariable(
     name: string,
-    defaultValue?: string | ((snippet: SnippetString) => ANY)
+    defaultValue?: string | ((snippet: SnippetString) => ANY),
   ): SnippetString {
     if (typeof defaultValue === "function") {
       const nested = new SnippetString();
@@ -750,7 +750,7 @@ export class DiagnosticRelatedInformation {
 
   static isEqual(
     a: DiagnosticRelatedInformation,
-    b: DiagnosticRelatedInformation
+    b: DiagnosticRelatedInformation,
   ): boolean {
     if (a === b) {
       return true;
@@ -778,7 +778,7 @@ export class Diagnostic {
   constructor(
     range: Range,
     message: string,
-    severity: DiagnosticSeverity = DiagnosticSeverity.Error
+    severity: DiagnosticSeverity = DiagnosticSeverity.Error,
   ) {
     if (!Range.isRange(range)) {
       throw new TypeError("range must be set");
@@ -803,7 +803,7 @@ export class Diagnostic {
 
   static isEqual(
     a: Diagnostic | undefined,
-    b: Diagnostic | undefined
+    b: Diagnostic | undefined,
   ): boolean {
     if (a === b) {
       return true;
@@ -822,7 +822,7 @@ export class Diagnostic {
       equals(
         a.relatedInformation,
         b.relatedInformation,
-        DiagnosticRelatedInformation.isEqual
+        DiagnosticRelatedInformation.isEqual,
       )
     );
   }
@@ -840,7 +840,7 @@ export class DocumentHighlight {
 
   constructor(
     range: Range,
-    kind: DocumentHighlightKind = DocumentHighlightKind.Text
+    kind: DocumentHighlightKind = DocumentHighlightKind.Text,
   ) {
     this.range = range;
     this.kind = kind;
@@ -904,21 +904,21 @@ export class SymbolInformation {
     name: string,
     kind: SymbolKind,
     containerName: string | undefined,
-    location: Location
+    location: Location,
   );
   constructor(
     name: string,
     kind: SymbolKind,
     range: Range,
     uri?: URI,
-    containerName?: string
+    containerName?: string,
   );
   constructor(
     name: string,
     kind: SymbolKind,
     rangeOrContainer: string | undefined | Range,
     locationOrUri?: Location | URI,
-    containerName?: string
+    containerName?: string,
   ) {
     this.name = name;
     this.kind = kind;
@@ -974,7 +974,7 @@ export class DocumentSymbol {
     detail: string,
     kind: SymbolKind,
     range: Range,
-    selectionRange: Range
+    selectionRange: Range,
   ) {
     this.name = name;
     this.detail = detail;
@@ -1009,7 +1009,7 @@ export class CodeActionKind {
 
   public append(parts: string): CodeActionKind {
     return new CodeActionKind(
-      this.value ? this.value + CodeActionKind.sep + parts : parts
+      this.value ? this.value + CodeActionKind.sep + parts : parts,
     );
   }
 
@@ -1066,7 +1066,7 @@ export class CallHierarchyItem {
     detail: string,
     uri: URI,
     range: Range,
-    selectionRange: Range
+    selectionRange: Range,
   ) {
     this.kind = kind;
     this.name = name;
@@ -1469,15 +1469,15 @@ export class TreeItem {
 
   constructor(
     label: string | vscode.TreeItemLabel,
-    collapsibleState?: vscode.TreeItemCollapsibleState
+    collapsibleState?: vscode.TreeItemCollapsibleState,
   );
   constructor(
     resourceUri: URI,
-    collapsibleState?: vscode.TreeItemCollapsibleState
+    collapsibleState?: vscode.TreeItemCollapsibleState,
   );
   constructor(
     arg1: string | vscode.TreeItemLabel | URI,
-    public collapsibleState: vscode.TreeItemCollapsibleState = TreeItemCollapsibleState.None
+    public collapsibleState: vscode.TreeItemCollapsibleState = TreeItemCollapsibleState.None,
   ) {
     if (URI.isUri(arg1)) {
       this.resourceUri = arg1;
@@ -1692,7 +1692,7 @@ export class Decoration {
   static validate(d: Decoration): void {
     if (d.letter && d.letter.length !== 1) {
       throw new Error(
-        "The 'letter'-property must be undefined or a single character"
+        "The 'letter'-property must be undefined or a single character",
       );
     }
     if (!d.bubble && !d.color && !d.letter && !d.priority && !d.title) {
@@ -1812,7 +1812,7 @@ function illegalArgument(msg?: string) {
 function equals<T>(
   one: ReadonlyArray<T> | undefined,
   other: ReadonlyArray<T> | undefined,
-  itemEquals: (a: T, b: T) => boolean = (a, b) => a === b
+  itemEquals: (a: T, b: T) => boolean = (a, b) => a === b,
 ): boolean {
   if (one === other) {
     return true;
@@ -1895,7 +1895,7 @@ export interface Event<T> {
     listener: (e: T) => any,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     thisArgs?: any,
-    disposables?: Disposable[]
+    disposables?: Disposable[],
   ): Disposable;
 }
 

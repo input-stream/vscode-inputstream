@@ -29,7 +29,7 @@ export class ResourceMap<T> implements Map<URI, T> {
 
   constructor(
     mapOrKeyFn?: ResourceMap<T> | ResourceMapKeyFn,
-    toKey?: ResourceMapKeyFn
+    toKey?: ResourceMapKeyFn,
   ) {
     if (mapOrKeyFn instanceof ResourceMap) {
       this.map = new Map(mapOrKeyFn.map);
@@ -69,7 +69,7 @@ export class ResourceMap<T> implements Map<URI, T> {
   forEach(
     clb: (value: T, key: URI, map: Map<URI, T>) => void,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    thisArg?: any
+    thisArg?: any,
   ): void {
     if (typeof thisArg !== "undefined") {
       clb = clb.bind(thisArg);

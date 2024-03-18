@@ -5,7 +5,7 @@ import { Uri } from "./uri";
 
 export function toFileSystemError(
   uri: Uri,
-  error: NodeJS.ErrnoException | unknown
+  error: NodeJS.ErrnoException | unknown,
 ): FileSystemError {
   if (error instanceof FileSystemError) {
     return error; // avoid double conversion
@@ -58,7 +58,7 @@ export class FileSystemError extends Error implements vscode.FileSystemError {
   static FileNotFound(messageOrUri?: string | Uri): FileSystemError {
     return new FileSystemError(
       messageOrUri,
-      FileSystemProviderErrorCode.FileNotFound
+      FileSystemProviderErrorCode.FileNotFound,
     );
   }
 
@@ -70,7 +70,7 @@ export class FileSystemError extends Error implements vscode.FileSystemError {
   static FileExists(messageOrUri?: string | Uri): FileSystemError {
     return new FileSystemError(
       messageOrUri,
-      FileSystemProviderErrorCode.FileExists
+      FileSystemProviderErrorCode.FileExists,
     );
   }
 
@@ -81,7 +81,7 @@ export class FileSystemError extends Error implements vscode.FileSystemError {
   static FileNotADirectory(messageOrUri?: string | Uri): FileSystemError {
     return new FileSystemError(
       messageOrUri,
-      FileSystemProviderErrorCode.FileNotADirectory
+      FileSystemProviderErrorCode.FileNotADirectory,
     );
   }
 
@@ -92,7 +92,7 @@ export class FileSystemError extends Error implements vscode.FileSystemError {
   static FileIsADirectory(messageOrUri?: string | Uri): FileSystemError {
     return new FileSystemError(
       messageOrUri,
-      FileSystemProviderErrorCode.FileIsADirectory
+      FileSystemProviderErrorCode.FileIsADirectory,
     );
   }
 
@@ -103,7 +103,7 @@ export class FileSystemError extends Error implements vscode.FileSystemError {
   static NoPermissions(messageOrUri?: string | Uri): FileSystemError {
     return new FileSystemError(
       messageOrUri,
-      FileSystemProviderErrorCode.NoPermissions
+      FileSystemProviderErrorCode.NoPermissions,
     );
   }
 
@@ -115,7 +115,7 @@ export class FileSystemError extends Error implements vscode.FileSystemError {
   static Unavailable(messageOrUri?: string | Uri): FileSystemError {
     return new FileSystemError(
       messageOrUri,
-      FileSystemProviderErrorCode.Unavailable
+      FileSystemProviderErrorCode.Unavailable,
     );
   }
 
@@ -127,7 +127,7 @@ export class FileSystemError extends Error implements vscode.FileSystemError {
   static Unknown(messageOrUri?: string | Uri): FileSystemError {
     return new FileSystemError(
       messageOrUri,
-      FileSystemProviderErrorCode.Unknown
+      FileSystemProviderErrorCode.Unknown,
     );
   }
 
@@ -136,7 +136,10 @@ export class FileSystemError extends Error implements vscode.FileSystemError {
    *
    * @param messageOrUri Message or uri.
    */
-  constructor(readonly messageOrUri?: string | Uri, code?: string) {
+  constructor(
+    readonly messageOrUri?: string | Uri,
+    code?: string,
+  ) {
     const msg =
       typeof messageOrUri === "string"
         ? messageOrUri

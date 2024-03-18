@@ -10,7 +10,7 @@ export class MarkdownString implements vscode.MarkdownString {
     value = "",
     isTrustedOrOptions:
       | boolean
-      | { isTrusted?: boolean; supportThemeIcons?: boolean } = false
+      | { isTrusted?: boolean; supportThemeIcons?: boolean } = false,
   ) {
     this.value = value;
     if (typeof this.value !== "string") {

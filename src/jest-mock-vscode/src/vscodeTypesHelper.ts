@@ -7,13 +7,13 @@ export function createTextDocument(
   uri: vscode.Uri,
   content: string,
   languageId?: string,
-  version?: number
+  version?: number,
 ): vscode.TextDocument {
   return MockTextDocument.create(uri, content, languageId, version);
 }
 
 export async function readTextDocument(
-  uri: vscode.Uri
+  uri: vscode.Uri,
 ): Promise<vscode.TextDocument> {
   const content = await readFile(uri.fsPath, "utf8");
   return createTextDocument(uri, content);

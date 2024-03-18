@@ -6,7 +6,7 @@ export function isError(error: unknown): error is Error {
   return typeof e.message === "string";
 }
 export function isErrorErrnoException(
-  error: unknown
+  error: unknown,
 ): error is NodeJS.ErrnoException {
   if (!error || typeof error !== "object" || Array.isArray(error)) return false;
   const e = error as NodeJS.ErrnoException;

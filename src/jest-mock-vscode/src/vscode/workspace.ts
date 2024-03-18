@@ -45,10 +45,10 @@ export class MockWorkspace implements Workspace {
   findFiles = jest.fn();
   getConfiguration = jest.fn(
     (...args: Parameters<Workspace["getConfiguration"]>) =>
-      this.__mockConfig.__getConfiguration(...args)
+      this.__mockConfig.__getConfiguration(...args),
   );
   getWorkspaceFolder = jest.fn((uri) =>
-    getWorkspaceFolder(uri, this.workspaceFolders || [])
+    getWorkspaceFolder(uri, this.workspaceFolders || []),
   );
   onDidSaveTextDocument = jest.fn();
   openTextDocument = openTextDocument;
@@ -90,10 +90,10 @@ interface OpenTextDocumentOptions {
 function openTextDocument(uri: vscode.Uri): Thenable<vscode.TextDocument>;
 function openTextDocument(fileName: string): Thenable<vscode.TextDocument>;
 function openTextDocument(
-  options?: OpenTextDocumentOptions
+  options?: OpenTextDocumentOptions,
 ): Thenable<vscode.TextDocument>;
 function openTextDocument(
-  param?: string | vscode.Uri | OpenTextDocumentOptions
+  param?: string | vscode.Uri | OpenTextDocumentOptions,
 ): Promise<vscode.TextDocument> {
   const uri =
     typeof param === "string"
@@ -111,14 +111,14 @@ function openTextDocument(
     createTextDocument(
       Uri.parse("untitled:Untitled-1"),
       options?.content || "",
-      options?.language
-    )
+      options?.language,
+    ),
   );
 }
 
 function getWorkspaceFolder(
   uri: vscode.Uri,
-  folders: readonly vscode.WorkspaceFolder[]
+  folders: readonly vscode.WorkspaceFolder[],
 ): vscode.WorkspaceFolder | undefined {
   const uriFolder = Uri.joinPath(uri, "..");
 

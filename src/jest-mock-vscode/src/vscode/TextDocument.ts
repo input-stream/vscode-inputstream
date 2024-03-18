@@ -14,7 +14,7 @@ export class MockTextDocument implements vscode.TextDocument {
     public readonly uri: vscode.Uri,
     private _contents: string,
     public _languageId: string = "plaintext",
-    public version = 1
+    public version = 1,
   ) {
     this._lines = [];
     this.init();
@@ -55,7 +55,7 @@ export class MockTextDocument implements vscode.TextDocument {
         lineNumber,
         0,
         lineNumber,
-        fullLineText.length
+        fullLineText.length,
       ),
       isEmptyOrWhitespace: !!text.replace(/\s+/, ""),
     };
@@ -87,7 +87,7 @@ export class MockTextDocument implements vscode.TextDocument {
 
   getWordRangeAtPosition(
     position: vscode.Position,
-    regex = /\w+/
+    regex = /\w+/,
   ): vscode.Range | undefined {
     const line = this.lineAt(position);
     const text = line.text;
@@ -103,7 +103,7 @@ export class MockTextDocument implements vscode.TextDocument {
         line.lineNumber,
         m.index,
         line.lineNumber,
-        m.index + m[0].length
+        m.index + m[0].length,
       );
     }
     return;
@@ -141,7 +141,7 @@ export class MockTextDocument implements vscode.TextDocument {
     if (pos.character >= 0 && pos.character <= txt.length) return pos;
     return new mocked.Position(
       pos.line,
-      Math.max(0, Math.min(pos.character, txt.length))
+      Math.max(0, Math.min(pos.character, txt.length)),
     );
   }
 
@@ -149,7 +149,7 @@ export class MockTextDocument implements vscode.TextDocument {
     uri: vscode.Uri,
     contents: string,
     languageId = "plaintext",
-    version?: number
+    version?: number,
   ): MockTextDocument {
     return new MockTextDocument(uri, contents, languageId, version);
   }

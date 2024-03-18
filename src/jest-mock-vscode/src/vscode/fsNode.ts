@@ -41,7 +41,7 @@ async function readFile(uri: Uri): Promise<Uint8Array> {
 async function writeFile(
   uri: Uri,
   content: Uint8Array,
-  options: { readonly create: boolean; readonly overwrite: boolean }
+  options: { readonly create: boolean; readonly overwrite: boolean },
 ): Promise<void> {
   try {
     const flag = (options.create ? "w" : "a") + (options.overwrite ? "" : "x");
@@ -66,10 +66,10 @@ async function stat(uri: Uri): Promise<vscode.FileStat> {
       type: stat.isFile()
         ? FileType.File
         : stat.isDirectory()
-        ? FileType.Directory
-        : stat.isSymbolicLink()
-        ? FileType.SymbolicLink
-        : FileType.Unknown,
+          ? FileType.Directory
+          : stat.isSymbolicLink()
+            ? FileType.SymbolicLink
+            : FileType.Unknown,
       ctime: stat.ctimeMs,
       mtime: stat.mtimeMs,
       size: stat.size,

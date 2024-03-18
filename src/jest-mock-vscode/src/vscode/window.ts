@@ -85,21 +85,21 @@ export const window: Window = {
 function createStatusBarItem(
   id: string,
   alignment?: StatusBarAlignment,
-  priority?: number
+  priority?: number,
 ): vscode.StatusBarItem;
 function createStatusBarItem(
   alignment?: StatusBarAlignment,
-  priority?: number
+  priority?: number,
 ): vscode.StatusBarItem;
 function createStatusBarItem(
   id: string | StatusBarAlignment | undefined,
   alignment: StatusBarAlignment | number | undefined,
-  priority?: number
+  priority?: number,
 ): vscode.StatusBarItem;
 function createStatusBarItem(
   id: string | StatusBarAlignment | undefined,
   alignment: StatusBarAlignment | number | undefined,
-  priority?: number
+  priority?: number,
 ): vscode.StatusBarItem {
   if (typeof id === "string") {
     return _createStatusBarItem(id, alignment, priority);
@@ -109,7 +109,7 @@ function createStatusBarItem(
 function _createStatusBarItem(
   id: string,
   alignment?: StatusBarAlignment,
-  priority?: number
+  priority?: number,
 ): vscode.StatusBarItem {
   alignment = alignment || StatusBarAlignment.Left;
 
@@ -135,20 +135,20 @@ function _createStatusBarItem(
 function showTextDocument(
   document: vscode.TextDocument,
   column?: vscode.ViewColumn,
-  preserveFocus?: boolean
+  preserveFocus?: boolean,
 ): Thenable<vscode.TextEditor>;
 function showTextDocument(
   document: vscode.TextDocument,
-  options?: vscode.TextDocumentShowOptions
+  options?: vscode.TextDocumentShowOptions,
 ): Thenable<vscode.TextEditor>;
 function showTextDocument(
   uri: vscode.Uri,
-  options?: vscode.TextDocumentShowOptions
+  options?: vscode.TextDocumentShowOptions,
 ): Thenable<vscode.TextEditor>;
 async function showTextDocument(
   a: vscode.TextDocument | vscode.Uri,
   b?: vscode.ViewColumn | vscode.TextDocumentShowOptions,
-  _preserveFocus?: boolean
+  _preserveFocus?: boolean,
 ): Promise<vscode.TextEditor> {
   const document = isUri(a) ? await workspace.openTextDocument(a) : a;
   const viewColumn = typeof b === "number" ? b : undefined;

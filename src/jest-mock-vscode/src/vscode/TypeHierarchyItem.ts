@@ -60,7 +60,7 @@ export class TypeHierarchyItem implements vscode.TypeHierarchyItem {
     detail: string,
     uri: Uri,
     range: Range,
-    selectionRange: Range
+    selectionRange: Range,
   ) {
     this.kind = kind;
     this.name = name;

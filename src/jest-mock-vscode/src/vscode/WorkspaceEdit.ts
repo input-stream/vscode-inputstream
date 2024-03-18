@@ -51,7 +51,7 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
     from: URI,
     to: URI,
     options?: { overwrite?: boolean; ignoreIfExists?: boolean },
-    metadata?: vscode.WorkspaceEditEntryMetadata
+    metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void {
     this._edits.push({ _type: FileEditType.File, from, to, options, metadata });
   }
@@ -59,7 +59,7 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
   createFile(
     uri: URI,
     options?: { overwrite?: boolean; ignoreIfExists?: boolean },
-    metadata?: vscode.WorkspaceEditEntryMetadata
+    metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void {
     this._edits.push({
       _type: FileEditType.File,
@@ -73,7 +73,7 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
   deleteFile(
     uri: URI,
     options?: { recursive?: boolean; ignoreIfNotExists?: boolean },
-    metadata?: vscode.WorkspaceEditEntryMetadata
+    metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void {
     this._edits.push({
       _type: FileEditType.File,
@@ -89,7 +89,7 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
   replaceNotebookMetadata(
     _uri: URI,
     _value: Record<string, ANY>,
-    _metadata?: vscode.WorkspaceEditEntryMetadata
+    _metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void {
     throw new Error("Method not implemented.");
   }
@@ -98,14 +98,14 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
     uri: URI,
     range: vscode.NotebookRange,
     cells: vscode.NotebookCellData[],
-    metadata?: vscode.WorkspaceEditEntryMetadata
+    metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void;
   replaceNotebookCells(
     uri: URI,
     start: number,
     end: number,
     cells: vscode.NotebookCellData[],
-    metadata?: vscode.WorkspaceEditEntryMetadata
+    metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void;
   replaceNotebookCells(
     _uri: URI,
@@ -114,7 +114,7 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
     _cellsOrMetadata?:
       | vscode.NotebookCellData[]
       | vscode.WorkspaceEditEntryMetadata,
-    _metadata?: vscode.WorkspaceEditEntryMetadata
+    _metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void {
     throw new Error("Method not implemented.");
   }
@@ -123,7 +123,7 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
     _uri: URI,
     _index: number,
     _cellMetadata: Record<string, ANY>,
-    _metadata?: vscode.WorkspaceEditEntryMetadata
+    _metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void {
     throw new Error("Method not implemented.");
   }
@@ -134,7 +134,7 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
     uri: URI,
     range: vscode.Range,
     newText: string,
-    metadata?: vscode.WorkspaceEditEntryMetadata
+    metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void {
     this._edits.push({
       _type: FileEditType.Text,
@@ -148,20 +148,20 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
     resource: URI,
     position: vscode.Position,
     newText: string,
-    metadata?: vscode.WorkspaceEditEntryMetadata
+    metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void {
     this.replace(
       resource,
       new vsMock.Range(position, position),
       newText,
-      metadata
+      metadata,
     );
   }
 
   delete(
     resource: URI,
     range: vscode.Range,
-    metadata?: vscode.WorkspaceEditEntryMetadata
+    metadata?: vscode.WorkspaceEditEntryMetadata,
   ): void {
     this.replace(resource, range, "", metadata);
   }
@@ -172,7 +172,7 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
     return this._edits.some(
       (edit) =>
         edit._type === FileEditType.Text &&
-        edit.uri.toString() === uri.toString()
+        edit.uri.toString() === uri.toString(),
     );
   }
 
@@ -192,7 +192,7 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
    */
   set(
     uri: URI,
-    edits: [vscode.NotebookEdit, vscode.WorkspaceEditEntryMetadata][]
+    edits: [vscode.NotebookEdit, vscode.WorkspaceEditEntryMetadata][],
   ): void;
 
   /**
@@ -213,8 +213,8 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
     uri: URI,
     edits: [
       vscode.TextEdit | vscode.SnippetTextEdit,
-      vscode.WorkspaceEditEntryMetadata
-    ][]
+      vscode.WorkspaceEditEntryMetadata,
+    ][],
   ): void;
 
   set(
@@ -225,9 +225,9 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
       | vscode.SnippetTextEdit
       | [
           vscode.TextEdit | vscode.SnippetTextEdit | vscode.NotebookEdit,
-          vscode.WorkspaceEditEntryMetadata
+          vscode.WorkspaceEditEntryMetadata,
         ]
-    )[]
+    )[],
   ): void {
     if (!edits) {
       // remove all text edits for `uri`
@@ -296,7 +296,7 @@ export class WorkspaceEdit implements vscode.WorkspaceEdit {
 }
 
 function isTextEdit(
-  edit: vscode.TextEdit | vscode.SnippetTextEdit | vscode.NotebookEdit
+  edit: vscode.TextEdit | vscode.SnippetTextEdit | vscode.NotebookEdit,
 ): edit is vscode.TextEdit {
   const tEdit = <vscode.TextEdit>edit;
   return typeof tEdit.newText === "string";

@@ -93,11 +93,11 @@ const inspectBaseToLanguageKeyNames: InspectBaseToLanguageKeyNames = {
 
 type InspectKeyNamesTuple = [
   base: keyof InspectBaseValuesKeyNames,
-  language: keyof InspectLanguageValuesKeyNames
+  language: keyof InspectLanguageValuesKeyNames,
 ];
 const keyNamesTuple: InspectKeyNamesTuple[] = (
   Object.keys(
-    inspectBaseToLanguageKeyNames
+    inspectBaseToLanguageKeyNames,
   ) as (keyof InspectBaseToLanguageKeyNames)[]
 ).map((k) => [k, inspectBaseToLanguageKeyNames[k]] as InspectKeyNamesTuple);
 
@@ -126,14 +126,14 @@ export interface MockWorkspaceConfiguration<T> extends WorkspaceConfiguration {
   __section: string;
   __getConfiguration: (
     section: string | undefined,
-    scope?: vscode.ConfigurationScope | null
+    scope?: vscode.ConfigurationScope | null,
   ) => MockWorkspaceConfiguration<T>;
 }
 
 export function createMockWorkspaceConfiguration<T>(
   data: MockWorkspaceConfigurationData<T> = { [allLanguagesKeyId]: {} },
   key = "",
-  scope?: vscode.ConfigurationScope | null
+  scope?: vscode.ConfigurationScope | null,
 ): MockWorkspaceConfiguration<T> {
   const languageIdKey = scopeToLanguageId(scope);
   const bls: BaseLanguageSection = [allLanguagesKeyId, languageIdKey];
@@ -145,24 +145,24 @@ export function createMockWorkspaceConfiguration<T>(
   const cfg: MockWorkspaceConfiguration<T> = {
     get: jest.fn(
       (section, defaultValue) =>
-        getValueFromInspect(data, bls, sectionKey(section)) ?? defaultValue
+        getValueFromInspect(data, bls, sectionKey(section)) ?? defaultValue,
     ) as GetFn,
     has: jest.fn(
       (section) =>
-        getValueFromInspect(data, bls, sectionKey(section)) !== undefined
+        getValueFromInspect(data, bls, sectionKey(section)) !== undefined,
     ),
     inspect: jest.fn((section) =>
-      getInspectForPath(data, bls, sectionKey(section))
+      getInspectForPath(data, bls, sectionKey(section)),
     ),
     update: jest.fn((section, ...args) =>
-      pVoid(updateInspect(data, bls, sectionKey(section), ...args))
+      pVoid(updateInspect(data, bls, sectionKey(section), ...args)),
     ),
     __inspect_data__: data,
     __section: key,
     __languageId: languageIdKey,
     __getConfiguration: (
       section: string | undefined,
-      scope?: vscode.ConfigurationScope | null
+      scope?: vscode.ConfigurationScope | null,
     ) => createMockWorkspaceConfiguration(data, section, scope),
   };
 
@@ -181,7 +181,7 @@ function pVoid<T>(t: T): Promise<void> {
 function getInspectForPath<T, U>(
   configData: MockWorkspaceConfigurationData<T>,
   bls: BaseLanguageSection,
-  path: string
+  path: string,
 ): Inspect<U> | undefined {
   const r: Inspect<U> = {
     key: path,
@@ -211,7 +211,7 @@ function getKeyValue<T>(
   configData: MockWorkspaceConfigurationData<T>,
   language: keyof MockWorkspaceConfigurationData<T>,
   inspectKey: InspectBaseValueKey,
-  path: string
+  path: string,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): any | undefined {
   return getKeyValueFromRecord(configData[language]?.[inspectKey], path);
@@ -221,7 +221,7 @@ function getKeyValue<T>(
 function getKeyValueFromRecord(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: Record<string, any> | unknown,
-  key: string
+  key: string,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): any | undefined {
   const parts = key.split(".");
@@ -240,7 +240,7 @@ function isRecord(data: unknown): data is Record<string, any> {
 function getValueFromInspect<T, U>(
   configData: MockWorkspaceConfigurationData<T>,
   bls: BaseLanguageSection,
-  path: string
+  path: string,
 ): U | undefined {
   const d = getInspectForPath<T, U>(configData, bls, path);
   return d && mergeInspect(d);
@@ -272,7 +272,7 @@ function setKeyValue(
   data: Record<string, any>,
   section: string,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  value: any
+  value: any,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): any {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -295,18 +295,18 @@ function updateInspect<T>(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   value: any,
   configurationTarget?: ConfigurationTarget | boolean | null,
-  overrideInLanguage?: boolean
+  overrideInLanguage?: boolean,
 ): void {
   const inspectKey = fieldToUpdate(
     bls,
     configurationTarget,
-    overrideInLanguage
+    overrideInLanguage,
   );
   setKeyValue(data, joinPath(inspectKey, section), value);
 }
 
 function normalizeConfigurationTarget(
-  t?: ConfigurationTarget | boolean | null
+  t?: ConfigurationTarget | boolean | null,
 ): ConfigurationTarget {
   if (t === true) return ConfigurationTarget.Global;
   if (t === false) return ConfigurationTarget.Workspace;
@@ -324,7 +324,7 @@ const fieldToUpdateMap = {
 function fieldToUpdate(
   bls: BaseLanguageSection,
   configurationTarget?: ConfigurationTarget | boolean | null,
-  overrideInLanguage?: boolean
+  overrideInLanguage?: boolean,
 ): string {
   const [base, lang] = bls;
   const root = overrideInLanguage && lang ? lang : base;
@@ -337,7 +337,7 @@ interface WithLanguageId {
 }
 
 function scopeToLanguageId(
-  scope?: vscode.ConfigurationScope | null
+  scope?: vscode.ConfigurationScope | null,
 ): LanguageKeyId | undefined {
   if (!scope) return undefined;
   if ((<WithLanguageId>scope).languageId)
