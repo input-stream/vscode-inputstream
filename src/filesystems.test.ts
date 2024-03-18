@@ -1,6 +1,5 @@
 
 import { describe, it } from "@jest/globals";
-import { expect } from "chai";
 
 import { getContentTypeForExtension, makeBytestreamDownloadResourceName, makeBytestreamUploadResourceName, makeInputContentFileNodeUri, makeInputContentName, makeInputExternalViewUrl, makeInputExternalWatchUrl, makeInputNodeUri, makeUserNodeUri, sha256Bytes } from "./filesystems";
 import { Input, _build_stack_inputstream_v1beta1_Input_Status as InputStatus } from "./proto/build/stack/inputstream/v1beta1/Input";
@@ -30,7 +29,7 @@ describe('filesystems', () => {
             const tc = testCases[name];
             it(name, () => {
                 const got = getContentTypeForExtension(tc.ext);
-                expect(got).to.equal(tc.want);
+                expect(got).toBe(tc.want);
             });
         }
     });
@@ -54,7 +53,7 @@ describe('filesystems', () => {
             const tc = testCases[name];
             it(name, () => {
                 const got = makeInputExternalWatchUrl(tc.input);
-                expect(got.path).to.equal(tc.want);
+                expect(got.path).toBe(tc.want);
             });
         }
     });
@@ -78,7 +77,7 @@ describe('filesystems', () => {
             const tc = testCases[name];
             it(name, () => {
                 const got = makeInputExternalViewUrl(tc.input);
-                expect(got.path).to.equal(tc.want);
+                expect(got.path).toBe(tc.want);
             });
         }
     });
@@ -99,7 +98,7 @@ describe('filesystems', () => {
             const tc = testCases[name];
             it(name, () => {
                 const got = sha256Bytes(Buffer.from(tc.content));
-                expect(got).to.equal(tc.want);
+                expect(got).toBe(tc.want);
             });
         }
     });
@@ -131,7 +130,7 @@ describe('filesystems', () => {
                 const tc = testCases[name];
                 it(name, () => {
                     const got = makeInputContentName(tc.input);
-                    expect(got).to.equal(tc.want);
+                    expect(got).toBe(tc.want);
                 });
             }
         });
@@ -161,7 +160,7 @@ describe('filesystems', () => {
                 it(name, () => {
                     expect(() => {
                         makeInputContentName(tc.input);
-                    }).to.throw(tc.error);
+                    }).toThrow(tc.error);
                 });
             }
         });
@@ -198,7 +197,7 @@ describe('filesystems', () => {
                 const tc = testCases[name];
                 it(name, () => {
                     const got = makeInputContentFileNodeUri(tc.input);
-                    expect(got.toString()).to.equal(tc.want);
+                    expect(got.toString()).toBe(tc.want);
                 });
             }
         });
@@ -233,7 +232,7 @@ describe('filesystems', () => {
                 it(name, () => {
                     expect(() => {
                         makeInputContentFileNodeUri(tc.input);
-                    }).to.throw(tc.error);
+                    }).toThrow(tc.error);
                 });
             }
         });
@@ -261,7 +260,7 @@ describe('filesystems', () => {
                 const tc = testCases[name];
                 it(name, () => {
                     const got = makeInputNodeUri(tc.input);
-                    expect(got.toString()).to.equal(tc.want);
+                    expect(got.toString()).toBe(tc.want);
                 });
             }
         });
@@ -287,7 +286,7 @@ describe('filesystems', () => {
                 const tc = testCases[name];
                 it(name, () => {
                     const got = makeUserNodeUri(tc.input);
-                    expect(got.toString()).to.equal(tc.want);
+                    expect(got.toString()).toBe(tc.want);
                 });
             }
         });
@@ -311,7 +310,7 @@ describe('filesystems', () => {
             const tc = testCases[name];
             it(name, () => {
                 const got = makeBytestreamDownloadResourceName(tc.sha256, tc.size);
-                expect(got).to.equal(tc.want);
+                expect(got).toBe(tc.want);
             });
         }
     });
@@ -336,7 +335,7 @@ describe('filesystems', () => {
             const tc = testCases[name];
             it(name, () => {
                 const got = makeBytestreamUploadResourceName(tc.id, tc.sha256, tc.size);
-                expect(got).to.equal(tc.want);
+                expect(got).toBe(tc.want);
             });
         }
     });

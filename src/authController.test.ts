@@ -4,7 +4,6 @@ import { ProtoGrpcType as AuthProtoType } from './proto/auth';
 import { AuthServer } from './authServer';
 import { Context } from './context';
 import { describe, it } from "@jest/globals";
-import { expect } from "chai";
 import { AuthController } from './authController';
 import { User } from './proto/build/stack/auth/v1beta1/User';
 import { VSCodeEnv, VSCodeCommands, VSCodeWindow } from './context';
@@ -74,27 +73,27 @@ describe('AuthController', () => {
     });
 
     it('constructor', () => {
-        expect(controller).to.exist;
-        expect(registerCommand.mock.calls[0][0]).to.equal("input.stream.login");
-        expect(registerCommand.mock.calls[1][0]).to.equal("input.stream.logout");
+        expect(controller).toBeDefined();
+        expect(registerCommand.mock.calls[0][0]).toBe("input.stream.login");
+        expect(registerCommand.mock.calls[1][0]).toBe("input.stream.logout");
     });
 
     describe('restore', () => {
         it('should return false if no previously stored token or user is present', async () => {
             const didRestore = await controller.restoreLogin();
-            expect(didRestore).to.be.false;
+            expect(didRestore).toBe(false);
         });
         it('should return false if no previously stored token is present', async () => {
             await globalState.update('input.stream.accessToken', 'abc123');
             const didRestore = await controller.restoreLogin();
-            expect(didRestore).to.be.false;
+            expect(didRestore).toBe(false);
         });
         it('should return true if the previously stored data exists', async () => {
             const user: User = { login: 'pcj' };
             await globalState.update('input.stream.accessToken', 'abc123');
             await globalState.update('input.stream.user', user);
             const didRestore = await controller.restoreLogin();
-            expect(didRestore).to.be.true;
+            expect(didRestore).toBe(true);
         });
     });
 

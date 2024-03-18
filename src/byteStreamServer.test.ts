@@ -1,6 +1,5 @@
 import * as grpc from '@grpc/grpc-js';
 import { describe, it } from "@jest/globals";
-import { expect } from "chai";
 import Long from 'long';
 
 import { BytestreamServer } from './byteStreamServer';
@@ -12,9 +11,9 @@ describe('InMemoryBytestreamService', () => {
 
     it('constructor', () => {
         const service = new InMemoryBytestreamService();
-        expect(service).to.exist;
-        expect(service.readData).to.exist;
-        expect(service.writeData).to.exist;
+        expect(service).toBeDefined();
+        expect(service.readData).toBeDefined();
+        expect(service.writeData).toBeDefined();
     });
 
     describe('server', () => {
@@ -30,8 +29,8 @@ describe('InMemoryBytestreamService', () => {
         });
 
         it('ready', () => {
-            expect(bytestream.server).to.exist;
-            expect(bytestream.client).to.exist;
+            expect(bytestream.server).toBeDefined();
+            expect(bytestream.client).toBeDefined();
         });
 
         it('write', async () => {
@@ -50,9 +49,9 @@ describe('InMemoryBytestreamService', () => {
                 });
                 call.end();
             });
-            expect(committedSize).to.equal(13);
-            expect(bytestream.service.writeData.get('greeting')).to.have.length(1);
-            expect(bytestream.service.writeData.get('greeting')![0].toString()).to.equal('hello, world!');
+            expect(committedSize).toBe(13);
+            expect(bytestream.service.writeData.get('greeting')).toHaveLength(1);
+            expect(bytestream.service.writeData.get('greeting')![0].toString()).toBe('hello, world!');
         });
 
         it('read', async () => {
@@ -89,7 +88,7 @@ describe('InMemoryBytestreamService', () => {
                     resolve(Buffer.concat(chunks).toString());
                 });
             });
-            expect(read).to.equal('hello, world!');
+            expect(read).toBe('hello, world!');
         });
 
     });

@@ -1,4 +1,3 @@
-import { expect } from "chai";
 import { newTimestamp } from "./dates";
 import { Timestamp } from "./proto/google/protobuf/Timestamp";
 
@@ -31,7 +30,7 @@ describe("newTimestamp", () => {
         const tc = testCases[name];
         it(name, () => {
             const got = newTimestamp(tc.offset);
-            expect(got).to.deep.equal(tc.want);
+            expect(got).toEqual(tc.want);
         });
     }
 

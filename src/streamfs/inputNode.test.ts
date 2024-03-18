@@ -1,6 +1,5 @@
 
 import { it } from "@jest/globals";
-import { expect } from "chai";
 
 import { _build_stack_inputstream_v1beta1_Input_Status as InputStatus } from "../proto/build/stack/inputstream/v1beta1/Input";
 import { User } from "../proto/build/stack/auth/v1beta1/User";
@@ -78,10 +77,10 @@ describe('InputFileNode', () => {
     });
 
     it("FileStat", async () => {
-        expect(inputFileNode.name).to.equal('image.gif');
-        expect(inputFileNode.mtime).to.equal(0);
-        expect(inputFileNode.ctime).to.equal(0);
-        expect(inputFileNode.size).to.equal(0);
+        expect(inputFileNode.name).toBe('image.gif');
+        expect(inputFileNode.mtime).toBe(0);
+        expect(inputFileNode.ctime).toBe(0);
+        expect(inputFileNode.size).toBe(0);
     });
 
     it('getData reads from bytestream', async () => {
@@ -90,21 +89,21 @@ describe('InputFileNode', () => {
         const resourceName = '/blobs/a7e5d18e9589d2575428a419626b56896c11bcf1e99e927c3296b1b9dd6dcb23/14';
         bytestream.service.readData.set(resourceName, [want]);
         const got = await inputFileNode.getData();
-        expect(got).to.deep.equal(want);
-        expect(inputFileNode.mtime).to.equal(mtimeStart);
+        expect(got).toEqual(want);
+        expect(inputFileNode.mtime).toBe(mtimeStart);
     });
 
     it('setData writes to bytestream', async () => {
         const mtimeStart = inputFileNode.mtime;
         const resourceName = '/uploads/1/blobs/a7e5d18e9589d2575428a419626b56896c11bcf1e99e927c3296b1b9dd6dcb23/14';
         await inputFileNode.setData(smallGif);
-        expect(Array.from(bytestream.service.writeData.keys())).to.deep.equal([resourceName]);
+        expect(Array.from(bytestream.service.writeData.keys())).toEqual([resourceName]);
         const chunks = bytestream.service.writeData.get(resourceName);
-        expect(chunks).to.have.length(1);
+        expect(chunks).toHaveLength(1);
         const got = chunks![0];
         const want = smallGif;
-        expect(want).to.deep.equal(got);
-        expect(inputFileNode.mtime).to.be.greaterThan(mtimeStart);
+        expect(want).toEqual(got);
+        expect(inputFileNode.mtime).toBeGreaterThan(mtimeStart);
     });
 
 });

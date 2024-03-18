@@ -2,7 +2,6 @@ import * as grpc from '@grpc/grpc-js';
 
 import { InMemoryAuthService } from "./authService";
 import { describe, it } from "@jest/globals";
-import { expect } from "chai";
 import { User } from './proto/build/stack/auth/v1beta1/User';
 import { DeviceLoginResponse } from './proto/build/stack/auth/v1beta1/DeviceLoginResponse';
 import { AuthServer } from './authServer';
@@ -10,8 +9,8 @@ import { AuthServer } from './authServer';
 describe('InMemoryAuthService', () => {
     it('constructor', () => {
         const service = new InMemoryAuthService();
-        expect(service).to.exist;
-        expect(service.users).to.exist;
+        expect(service).toBeDefined();
+        expect(service.users).toBeDefined();
     });
 
     describe('server', () => {
@@ -27,8 +26,8 @@ describe('InMemoryAuthService', () => {
         });
 
         it('ready', () => {
-            expect(auths.server).to.exist;
-            expect(auths.client).to.exist;
+            expect(auths.server).toBeDefined();
+            expect(auths.client).toBeDefined();
         });
 
         it('deviceLogin', async () => {
@@ -60,8 +59,8 @@ describe('InMemoryAuthService', () => {
 
                 call.on('error', reject);
             });
-            expect(got.user).to.deep.equal({ login: 'octocat' });
-            expect(got.accessToken).to.equal('<accessToken!>');
+            expect(got.user).toEqual({ login: 'octocat' });
+            expect(got.accessToken).toBe('<accessToken!>');
         });
 
     });
