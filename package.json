@@ -1,16 +1,33 @@
 {
-  "name": "stream",
-  "displayName": "stream",
-  "description": "Developer blogging",
-  "version": "0.0.1",
+  "name": "vscode-inputstream",
+  "displayName": "vscode-inputstream",
+  "icon": "stackb-full.png",
+  "description": "Developer-focused blogging & publishing",
+  "version": "0.12.0",
+  "publisher": "stackbuild",
   "engines": {
     "vscode": "^1.87.0"
+  },
+  "homepage": "https://github.com/input-stream/vscode-inputstream#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/input-stream/vscode-inputstream.git"
   },
   "categories": [
     "Other"
   ],
+  "keywords": [
+    "blogging",
+    "blog",
+    "publishing",
+    "writing",
+    "vscode"
+  ],
+  "author": "stack.build authors",
+  "bugs": {
+    "url": "https://github.com/input-stream/vscode-inputstream/issues"
+  },
   "activationEvents": [
-    "workspaceContains:stream.config.json",
     "onFileSystem:streamfs"
   ],
   "main": "./out/extension.js",
@@ -300,6 +317,8 @@
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
+    "vscode:package": "vsce package --out out/extension.vsix",
+    "vscode:install": "npm run vscode:package && code --install-extension out/extension.vsix",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
