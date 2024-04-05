@@ -1,0 +1,330 @@
+{
+  "name": "stream",
+  "displayName": "stream",
+  "description": "Developer blogging",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.87.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:stream.config.json",
+    "onFileSystem:streamfs"
+  ],
+  "main": "./out/extension.js",
+  "capabilities": {
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "inputstream",
+      "properties": {
+        "input.stream.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Flag to enable/disable this feature"
+        },
+        "input.stream.verbose": {
+          "type": "number",
+          "default": 0,
+          "description": "The verbosity level for extra diagnostics"
+        },
+        "input.stream.api.address": {
+          "type": "string",
+          "default": "api.input.stream:443",
+          "description": "Address of the API server (api.input.stream:443, 0.0.0.0:1081)"
+        }
+      }
+    },
+    "commands": [
+      {
+        "category": "Stream",
+        "command": "input.stream.inputExplorer.refresh",
+        "title": "Refresh Pages",
+        "icon": "$(refresh)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.input.publish",
+        "title": "Publish Page",
+        "icon": "$(rss)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.input.unpublish",
+        "title": "Unpublish Page",
+        "icon": "$(shield)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.image.search",
+        "title": "Unsplash Image Search",
+        "icon": {
+          "dark": "media/unsplash-dark.svg",
+          "light": "media/unsplash-light.svg"
+        }
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.image.upload",
+        "title": "Upload Image(s)...",
+        "icon": "$(upload)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.input.create",
+        "title": "Create New Page...",
+        "icon": "$(add)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.input.view",
+        "title": "View Page...",
+        "icon": "$(eye)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.input.edit",
+        "title": "Edit Page...",
+        "icon": "$(edit)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.input.revealInExplorer",
+        "title": "Reveal Page In File Explorer...",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.input.watch",
+        "title": "Watch Page Changes...",
+        "icon": "$(eye-watch)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.input.replace",
+        "title": "Replace Input in File Explorer (internal command)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.input.delete",
+        "title": "Delete Page",
+        "icon": "$(trash)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.jwtLogin",
+        "title": "Login With JWT"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.login",
+        "title": "Login",
+        "icon": "$(log-in)"
+      },
+      {
+        "category": "Stream",
+        "command": "input.stream.logout",
+        "title": "Logout",
+        "icon": "$(log-out)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "input.stream.inputExplorer.refresh",
+        "key": "ctrl+shift+cmd+l"
+      },
+      {
+        "command": "workbench.view.extension.inputstream-explorer",
+        "key": "ctrl+shift+cmd+i",
+        "title": "Reveal input.stream Explorer"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "input.stream.input.replace",
+          "when": "false"
+        },
+        {
+          "command": "input.stream.input.edit",
+          "when": "false"
+        },
+        {
+          "command": "input.stream.input.revealInExplorer",
+          "when": "false"
+        },
+        {
+          "command": "input.stream.jwtLogin",
+          "when": "false"
+        },
+        {
+          "command": "input.stream.login"
+        },
+        {
+          "command": "input.stream.logout",
+          "when": "input.stream.loggedIn"
+        },
+        {
+          "command": "input.stream.input.create",
+          "when": "true"
+        },
+        {
+          "command": "input.stream.input.publish",
+          "when": "resourceScheme == stream && resourceFilename =~ /.draft.md$/"
+        },
+        {
+          "command": "input.stream.input.unpublish",
+          "when": "resourceScheme == stream && resourceFilename =~ /.published.md$/"
+        },
+        {
+          "command": "input.stream.input.view",
+          "when": "resourceScheme == stream"
+        },
+        {
+          "command": "input.stream.input.watch",
+          "when": "resourceScheme == stream"
+        },
+        {
+          "command": "input.stream.input.delete",
+          "when": "editorFocus && resourceScheme == stream"
+        },
+        {
+          "command": "input.stream.image.search",
+          "when": "resourceScheme == stream"
+        },
+        {
+          "command": "input.stream.image.upload",
+          "when": "editorFocus && resourceScheme == stream"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "input.stream.inputExplorer.refresh",
+          "when": "view == input.stream.inputExplorer",
+          "group": "navigation@0"
+        },
+        {
+          "command": "input.stream.login",
+          "when": "view == input.stream.profileExplorer",
+          "group": "navigation@0"
+        },
+        {
+          "command": "input.stream.logout",
+          "when": "view == input.stream.profileExplorer && input.stream.loggedIn",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "input.stream.input.revealInExplorer",
+          "when": "view == input.stream.inputExplorer && viewItem == input",
+          "group": "inline@0"
+        },
+        {
+          "command": "input.stream.input.edit",
+          "when": "view == input.stream.inputExplorer && viewItem == input",
+          "group": "inline@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "input.stream.input.create"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "input.stream.image.search",
+          "when": "editorTextFocus && resourceScheme == stream",
+          "group": "4_search"
+        },
+        {
+          "command": "input.stream.input.create",
+          "group": "7_modification"
+        },
+        {
+          "command": "input.stream.input.publish",
+          "group": "7_modification",
+          "when": "resourceScheme == stream && resourceFilename =~ /.draft.md$/"
+        },
+        {
+          "command": "input.stream.input.unpublish",
+          "group": "7_modification",
+          "when": "editorTextFocus && resourceScheme == stream && resourceFilename =~ /.published.md$/"
+        },
+        {
+          "command": "input.stream.input.view",
+          "group": "7_modification",
+          "when": "editorTextFocus && resourceScheme == stream"
+        },
+        {
+          "command": "input.stream.input.watch",
+          "group": "7_modification",
+          "when": "editorTextFocus && resourceScheme == stream"
+        },
+        {
+          "command": "input.stream.input.delete",
+          "group": "8_modification",
+          "when": "editorTextFocus && resourceScheme == stream"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "inputstream-explorer",
+          "title": "Stream 0.12.0",
+          "icon": "media/astronaut.svg"
+        }
+      ]
+    },
+    "views": {
+      "inputstream-explorer": [
+        {
+          "id": "input.stream.inputExplorer",
+          "name": "Inputs",
+          "icon": "media/astronaut.svg",
+          "contextualTitle": "Input List"
+        },
+        {
+          "id": "input.stream.profileExplorer",
+          "name": "Profile",
+          "icon": "media/astronaut.svg",
+          "contextualTitle": "Profile Details"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "vscode-test"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.10.3",
+    "@grpc/proto-loader": "^0.7.10",
+    "image-size": "^1.1.1",
+    "protobufjs": "^7.2.6",
+    "vscode-common": "^1.50.0",
+    "vscode-uri": "^3.0.8",
+    "luxon": "^3.4.4"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.87.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "18.x",
+    "@types/luxon": "^3.4.2",
+    "@typescript-eslint/eslint-plugin": "^7.0.2",
+    "@typescript-eslint/parser": "^7.0.2",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3",
+    "@vscode/test-cli": "^0.0.6",
+    "@vscode/test-electron": "^2.3.9"
+  }
+}
