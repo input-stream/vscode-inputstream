@@ -1,4 +1,3 @@
-import path from "path/posix";
 import { WorkspaceConfiguration } from "vscode";
 
 export const ExtensionID = 'stackbuild.vscode-inputstream';

@@ -1,9 +1,9 @@
 # vscode-inputstream
 
-This extension implements a blogging solution catered to software developers.
+This extension implements virtual filesystem interface to the developer blogging
+platform https://input.stream.
 
-[input.stream](https://input.stream) [extension for Visual Studio
+- [input.stream](https://input.stream) [extension for Visual Studio
 Code](https://marketplace.visualstudio.com/items?itemName=stackbuild.vscode-inputstream).
 
-Status: Experimental/wip.  Use at own risk; data loss may occur!
-
+Status: Experimental

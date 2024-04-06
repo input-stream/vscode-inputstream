@@ -5,13 +5,13 @@ import { childUri, parseQuery } from '../uris';
 import { CommandName, BuiltInCommandName } from '../commands';
 import { Context, VSCodeCommands, VSCodeWindow, VSCodeWorkspace } from '../context';
 import { File } from '../proto/build/stack/inputstream/v1beta1/File';
-import { makeInputContentFileNodeUri, getContentTypeForExtension, makeInputExternalViewUrl, makeInputExternalWatchUrl, makeInputNodeUri, MAX_CLIENT_BODY_SIZE, makeUserNodeUri, imageExtensionNames, streamRootUri } from '../filesystems';
 import { IByteStreamClient } from '../byteStreamClient';
 import { IInputsClient } from '../inputsClient';
 import { Input, _build_stack_inputstream_v1beta1_Input_Type as InputType, _build_stack_inputstream_v1beta1_Input_Status as InputStatus, } from '../proto/build/stack/inputstream/v1beta1/Input';
 import { InputNode } from './inputNode';
 import { inputNodePredicate, StreamFs, userNodePredicate } from './streamFs';
 import { InputStep, MultiStepInput } from '../multiStepInput';
+import { makeInputContentFileNodeUri, getContentTypeForExtension, makeInputExternalViewUrl, makeInputExternalWatchUrl, makeInputNodeUri, MAX_CLIENT_BODY_SIZE, makeUserNodeUri, imageExtensionNames, streamRootUri, Scheme, FolderName } from '../filesystems';
 import { Readable } from 'stream';
 import { StaticDirectoryNode } from './staticDirectoryNode';
 import { StaticFileNode } from './staticFileNode';
@@ -53,12 +53,11 @@ export class StreamFsController {
         ctx.add(commands.registerCommand(CommandName.InputDelete, this.handleCommandInputDelete, this));
         ctx.add(commands.registerCommand(CommandName.ImageUpload, this.handleCommandImageUpload, this));
 
-        this.installWorkspaceFolder(workspace, commands).then(() => {
-        }).catch(e => {
+        this.installWorkspaceFolder(workspace).catch(e => {
             if (e instanceof Error) {
-                window.showErrorMessage('failed to install stream:/ workspace folder: ' + e.message);
+                window.showErrorMessage(`failed to install ${Scheme}:/ workspace folder: ${e.message}`);
             } else {
-                console.log('failed to install stream:/ workspace folder: ' + e);
+                console.log(`failed to install ${Scheme}:/ workspace folder:`, e);
             }
         });
     }
@@ -89,39 +88,12 @@ export class StreamFsController {
         this.fs.setReady();
     }
 
-    private async installWorkspaceFolder(workspace: VSCodeWorkspace, commands: VSCodeCommands): Promise<void> {
-        const name = 'https://input.stream';
-
+    private async installWorkspaceFolder(workspace: VSCodeWorkspace): Promise<void> {
         const folders = workspace.workspaceFolders || [];
-        const found = folders.find((f: vscode.WorkspaceFolder) => f.name === name);
-        const start = found ? found.index : folders.length;
-        const deleteCount = found ? 1 : 0;
-        const numOthers = folders.length - deleteCount;
-
-        // if we're the only folder in the instance or it's already a multiroot
-        // workspace, don't do anything fancy.
-        if (numOthers === 0 || numOthers > 2) {
-            workspace.updateWorkspaceFolders(start, deleteCount, { name, uri: streamRootUri });
-            return;
-        }
-
-        // otherwise, avoid the dreaded 'Untitled' workspace by writing a
-        // pseudo-temporary file for this and opening it.
-        const folderData: { name: string, uri: string }[] = folders.map(f => {
-            return {
-                name: f.name,
-                uri: f.uri.toString(),
-            };
+        workspace.updateWorkspaceFolders(0, folders.length, {
+            name: FolderName.Root,
+            uri: streamRootUri,
         });
-        folderData.push({ name, uri: streamRootUri.toString() });
-
-        const uri = folders[0].uri;
-        const dirUri = Utils.dirname(uri);
-        const fileUri = Utils.joinPath(dirUri, Utils.basename(uri) + ".code-workspace");
-        const content = Buffer.from(JSON.stringify({ folders: folderData }, null, 4));
-        await vscode.workspace.fs.writeFile(fileUri, content);
-
-        commands.executeCommand(BuiltInCommandName.OpenFolder, fileUri);
     }
 
     private async handleCommandInputCreate() {

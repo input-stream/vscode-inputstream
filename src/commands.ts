@@ -1,4 +1,3 @@
-import { commands } from "vscode";
 
 export enum BuiltInCommandName {
     SetContext = 'setContext',

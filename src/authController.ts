@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 
 import { BuiltInCommandName, CommandName, ContextName } from './commands';
-import { Context, VSCodeCommands, VSCodeEnv, VSCodeWindow } from './context';
+import { Context, VSCodeCommands, VSCodeWindow } from './context';
 import { MementoName } from './configurations';
 import { User } from './proto/build/stack/auth/v1beta1/User';
 import { IAuthClient } from './authClient';

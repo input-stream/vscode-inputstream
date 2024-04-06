@@ -4,7 +4,6 @@ import * as crypto from 'crypto';
 import { User } from './proto/build/stack/auth/v1beta1/User';
 import {
     Input,
-    _build_stack_inputstream_v1beta1_Input_Type as InputType,
     _build_stack_inputstream_v1beta1_Input_Status as InputStatus,
 } from './proto/build/stack/inputstream/v1beta1/Input';
 import { File } from './proto/build/stack/inputstream/v1beta1/File';
@@ -13,11 +12,12 @@ import { childUri } from './uris';
 export const MAX_CLIENT_BODY_SIZE = 10 * 1024 * 1024; // upload size limit
 
 export enum FolderName {
+    Root = 'input.stream',
     Stream = 'Stream',
 }
 
 export enum Scheme {
-    Stream = 'stream',
+    Stream = 'streamfs',
 }
 
 export function getInputURI(input: Input): vscode.Uri {
@@ -44,7 +44,7 @@ export function makeUserNodeUri(user: User): vscode.Uri {
     if (!user.login) {
         throw new TypeError(`user.login is a mandatory field`);
     }
-    return childUri(streamRootUri, user.login);
+    return childUri(streamRootUri, '@' + user.login);
 }
 
 export function makeInputNodeUri(input: Input): vscode.Uri {
@@ -54,7 +54,7 @@ export function makeInputNodeUri(input: Input): vscode.Uri {
     if (!input.title) {
         throw new TypeError(`input.title is a mandatory field`);
     }
-    return childUri(streamRootUri, input.login, input.title);
+    return childUri(streamRootUri, '@' + input.login, input.title);
 }
 
 export function makeInputFileNodeUri(input: Input, file: File): vscode.Uri {
@@ -67,7 +67,7 @@ export function makeInputFileNodeUri(input: Input, file: File): vscode.Uri {
     if (!file.name) {
         throw new TypeError(`file.name is a mandatory field`);
     }
-    return childUri(streamRootUri, input.login, input.title, file.name);
+    return childUri(streamRootUri, '@' + input.login, input.title, file.name);
 }
 
 export function makeInputContentFileNodeUri(input: Input): vscode.Uri {
@@ -77,7 +77,7 @@ export function makeInputContentFileNodeUri(input: Input): vscode.Uri {
     if (!input.title) {
         throw new TypeError(`input.title is a mandatory field`);
     }
-    return childUri(streamRootUri, input.login, input.title, makeInputContentName(input));
+    return childUri(streamRootUri, '@' + input.login, input.title, makeInputContentName(input));
 }
 
 export function makeInputContentName(input: Input): string {
@@ -156,6 +156,8 @@ export function getContentTypeForExtension(ext: string): string | undefined {
             return 'audio/wav';
         case '.webp':
             return 'image/webp';
+        case '.mp4':
+            return 'video/mpeg';
     }
 }
 

@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 
 import { BuiltInCommandName, CommandName } from './commands';
 import { Context, VSCodeCommands, VSCodeWindow } from './context';
-import { makeInputContentFileNodeUri } from './filesystems';
+import { Scheme, makeInputContentFileNodeUri } from './filesystems';
 import { parseQuery } from './uris';
 import { Input, _build_stack_inputstream_v1beta1_Input_Status as InputStatus } from "./proto/build/stack/inputstream/v1beta1/Input";
 
@@ -46,7 +46,7 @@ export class UriHandler implements vscode.UriHandler {
 
     private async handleOpenUri(uri: vscode.Uri): Promise<void> {
         // return this.commands.executeCommand(CommandName.ViewInputstreamExplorer);
-        return this.commands.executeCommand(BuiltInCommandName.Open, 'stream:/');
+        return this.commands.executeCommand(BuiltInCommandName.Open, `${Scheme}:/`);
     }
 
     private async handleEditUri(uri: vscode.Uri): Promise<void> {

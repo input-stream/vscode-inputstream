@@ -15,8 +15,12 @@ export class VscodeDirectoryNode extends StaticDirectoryNode {
         vscode.workspace.onDidChangeWorkspaceFolders(this.handleWorkspaceFoldersChangeEvent, this);
 
         this.addChild(StaticFileNode.fromJson(childUri(uri, "settings.json"), {
-            "markdown.experimental.editor.pasteLinks.enabled": true,
-            "editor.experimental.pasteActions.enabled": true
+            "window.title": "Foo",
+            "workbench.colorCustomizations": {
+                "activityBar.background": "#151E82",
+                "titleBar.activeBackground": "#1D29B6",
+                "titleBar.activeForeground": "#F9FAFE"
+            }
         }));
     }
 
