@@ -191,31 +191,31 @@
         },
         {
           "command": "input.stream.input.publish",
-          "when": "resourceScheme == stream && resourceFilename =~ /.draft.md$/"
+          "when": "resourceScheme == streamfs && resourceFilename =~ /.draft.md$/"
         },
         {
           "command": "input.stream.input.unpublish",
-          "when": "resourceScheme == stream && resourceFilename =~ /.published.md$/"
+          "when": "resourceScheme == streamfs && resourceFilename =~ /.published.md$/"
         },
         {
           "command": "input.stream.input.view",
-          "when": "resourceScheme == stream"
+          "when": "resourceScheme == streamfs"
         },
         {
           "command": "input.stream.input.watch",
-          "when": "resourceScheme == stream"
+          "when": "resourceScheme == streamfs"
         },
         {
           "command": "input.stream.input.delete",
-          "when": "editorFocus && resourceScheme == stream"
+          "when": "editorFocus && resourceScheme == streamfs"
         },
         {
           "command": "input.stream.image.search",
-          "when": "resourceScheme == stream"
+          "when": "resourceScheme == streamfs"
         },
         {
           "command": "input.stream.image.upload",
-          "when": "editorFocus && resourceScheme == stream"
+          "when": "editorFocus && resourceScheme == streamfs"
         }
       ],
       "view/title": [
@@ -255,7 +255,7 @@
       "editor/context": [
         {
           "command": "input.stream.image.search",
-          "when": "editorTextFocus && resourceScheme == stream",
+          "when": "editorTextFocus && resourceScheme == streamfs",
           "group": "4_search"
         },
         {
@@ -265,27 +265,27 @@
         {
           "command": "input.stream.input.publish",
           "group": "7_modification",
-          "when": "resourceScheme == stream && resourceFilename =~ /.draft.md$/"
+          "when": "resourceScheme == streamfs && resourceFilename =~ /.draft.md$/"
         },
         {
           "command": "input.stream.input.unpublish",
           "group": "7_modification",
-          "when": "editorTextFocus && resourceScheme == stream && resourceFilename =~ /.published.md$/"
+          "when": "editorTextFocus && resourceScheme == streamfs && resourceFilename =~ /.published.md$/"
         },
         {
           "command": "input.stream.input.view",
           "group": "7_modification",
-          "when": "editorTextFocus && resourceScheme == stream"
+          "when": "editorTextFocus && resourceScheme == streamfs"
         },
         {
           "command": "input.stream.input.watch",
           "group": "7_modification",
-          "when": "editorTextFocus && resourceScheme == stream"
+          "when": "editorTextFocus && resourceScheme == streamfs"
         },
         {
           "command": "input.stream.input.delete",
           "group": "8_modification",
-          "when": "editorTextFocus && resourceScheme == stream"
+          "when": "editorTextFocus && resourceScheme == streamfs"
         }
       ]
     },
